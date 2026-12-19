@@ -1,0 +1,3589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Vinod — Unfiltered Thoughts</title>
+  <!-- Tamil & Serif Typography Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- DOCX Parser (Mammoth.js), PDF Page Renderer (PDF.js) & 3D Book Page-Flip Engine (StPageFlip) -->
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-color: #f7f2ec;
+      --stick-color: #e2dacd;
+      --text-color: #66615b;
+      --card-bg: #fcf9f5;
+      --card-border: rgba(102, 97, 91, 0.16);
+      --shadow-soft: 0 12px 32px rgba(102, 97, 91, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Georgia', 'Noto Serif Tamil', 'Times New Roman', serif;
+      line-height: 1.78;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 96px;
+      position: relative;
+    }
+
+    /* Top Header — Nav Tabs + Last Updated */
+    .top-bar {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      position: relative;
+      z-index: 30;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      background-color: transparent;
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.25);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background-color: var(--stick-color);
+    }
+
+    .btn-nav.active {
+      background-color: var(--text-color);
+      color: var(--bg-color);
+      border-color: var(--text-color);
+    }
+
+    .top-right-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .last-updated {
+      font-size: 0.78rem;
+      color: var(--text-color);
+      opacity: 0.78;
+      letter-spacing: 0.02em;
+      user-select: none;
+      cursor: default;
+      padding: 6px 4px;
+    }
+
+    .sync-status {
+      display: none;
+      font-size: 0.76rem;
+      color: var(--text-color);
+      background: var(--stick-color);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    body.author-mode .sync-status.visible {
+      display: inline-block;
+    }
+
+    /* Author Toolbar — Mobile & Desktop Friendly */
+    .author-controls {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      width: 100%;
+    }
+
+    body.author-mode .author-controls {
+      display: flex;
+    }
+
+    .btn-author {
+      background-color: var(--stick-color);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.28);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-author.publish-primary {
+      background-color: var(--text-color);
+      color: var(--bg-color);
+      border-color: var(--text-color);
+    }
+
+    .btn-author.publish-primary:hover,
+    .btn-author.publish-primary:active {
+      background-color: #4f4b46;
+    }
+
+    .btn-author.secondary {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.25);
+    }
+
+    .btn-author:active,
+    .btn-author:hover {
+      background-color: #d8cebe;
+    }
+
+    /* Soulful Opening in #66615b */
+    .hero-opening {
+      max-width: 680px;
+      margin: 34px auto 48px;
+      padding: 0 20px;
+      text-align: center;
+      color: var(--text-color);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-opening h1 {
+      font-size: clamp(1.65rem, 5vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      color: var(--text-color);
+    }
+
+    .hero-opening p {
+      font-size: clamp(0.98rem, 2.8vw, 1.12rem);
+      font-style: italic;
+      opacity: 0.92;
+      max-width: 580px;
+      margin: 0 auto;
+      color: var(--text-color);
+    }
+
+    body.author-mode .hero-opening h1,
+    body.author-mode .hero-opening p {
+      outline: 1px dashed rgba(102, 97, 91, 0.35);
+      outline-offset: 6px;
+      border-radius: 6px;
+      cursor: text;
+    }
+
+    /* Centered Timeline Wrapper */
+    .timeline-wrapper {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+    }
+
+    /* STORIES LIBRARY VIEW */
+    #storiesView {
+      display: none;
+      max-width: 920px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+    }
+
+    .stories-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .stories-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stories-breadcrumb h2 {
+      font-family: 'Georgia', 'Noto Serif Tamil', serif;
+      font-size: clamp(1.35rem, 3.8vw, 1.8rem);
+      font-weight: 400;
+      color: var(--text-color);
+    }
+
+    .stories-author-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.author-mode .stories-author-actions {
+      display: flex;
+    }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .folder-card {
+      position: relative;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .folder-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(102, 97, 91, 0.12);
+    }
+
+    .folder-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .folder-name {
+      font-family: 'Georgia', 'Noto Serif Tamil', serif;
+      font-size: 1.15rem;
+      color: var(--text-color);
+      margin-bottom: 4px;
+    }
+
+    .folder-meta {
+      font-size: 0.8rem;
+      opacity: 0.72;
+    }
+
+    .folder-delete-btn {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--bg-color);
+      border: 1px solid rgba(102, 97, 91, 0.3);
+      color: var(--text-color);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    body.author-mode .folder-delete-btn {
+      display: inline-block;
+    }
+
+    .story-files-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .story-file-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .story-file-info {
+      flex: 1 1 260px;
+    }
+
+    .story-file-title {
+      font-family: 'Georgia', 'Noto Serif Tamil', serif;
+      font-size: 1.12rem;
+      color: var(--text-color);
+      margin-bottom: 4px;
+    }
+
+    .story-file-desc {
+      font-size: 0.88rem;
+      opacity: 0.82;
+    }
+
+    .story-file-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-doc-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.28);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 34px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-doc-action:hover {
+      background-color: var(--stick-color);
+    }
+
+    .btn-doc-action.primary {
+      background-color: var(--text-color);
+      color: var(--bg-color);
+      border-color: var(--text-color);
+    }
+
+    .btn-doc-action.primary:hover {
+      background-color: #4f4b46;
+    }
+
+    /* Thick Ice-Cream Stick Spine in Center (#e2dacd) */
+    .ice-cream-stick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      background-color: var(--stick-color);
+      border-radius: 999px;
+      z-index: 1;
+      box-shadow:
+        inset 0 0 0 1px rgba(102, 97, 91, 0.14),
+        0 6px 18px rgba(102, 97, 91, 0.08);
+    }
+
+    /* Timeline Item Crossing in Front of the Stick */
+    .timeline-item {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 52px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Card Structure: Media Top + Content Bottom */
+    .story-card {
+      position: relative;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .story-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 44px rgba(102, 97, 91, 0.13);
+      }
+    }
+
+    /* Author Edit & Delete Action Pill on Card */
+    .card-author-actions {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      gap: 6px;
+    }
+
+    body.author-mode .card-author-actions {
+      display: flex;
+    }
+
+    .btn-card-action {
+      background: rgba(247, 242, 236, 0.96);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Top Media Box — AUTO-FIT FOR IMAGES (No Cropping!) */
+    .media-box {
+      position: relative;
+      width: 100%;
+      background-color: #ebe3d8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-box.fixed-ratio {
+      aspect-ratio: 16 / 9;
+    }
+
+    .media-box img.fit-auto {
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .media-box img.yt-thumb,
+    .media-box video,
+    .media-box iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+      display: block;
+    }
+
+    /* Tactile Book Cover Card Preview */
+    .book-cover-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #efe7db 0%, #e1d6c6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      position: relative;
+    }
+
+    .book-cover-artifact {
+      position: relative;
+      background-color: var(--card-bg);
+      border: 1px solid rgba(102, 97, 91, 0.32);
+      border-left: 12px solid #cfc3b1;
+      border-radius: 4px 12px 12px 4px;
+      padding: 20px 24px;
+      max-width: 340px;
+      width: 85%;
+      box-shadow:
+        6px 6px 0 #e6ddd0,
+        11px 11px 0 rgba(102, 97, 91, 0.14),
+        0 10px 24px rgba(102, 97, 91, 0.12);
+      text-align: left;
+      transition: transform 0.25s ease;
+    }
+
+    .story-card:hover .book-cover-artifact {
+      transform: rotate(-1.5deg) scale(1.02);
+    }
+
+    .book-cover-tag {
+      display: inline-block;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-color);
+      opacity: 0.75;
+      margin-bottom: 6px;
+    }
+
+    .book-cover-title {
+      font-family: 'Georgia', 'Noto Serif Tamil', serif;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      font-weight: 400;
+      color: var(--text-color);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-cover-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-color);
+      background: var(--stick-color);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Interactive 3D Page-Flip Book Stage (PDF & DOCX) inside Modal */
+    .flipbook-stage {
+      width: 100%;
+      background: radial-gradient(circle at center, #efe8dd 0%, #dfd5c5 100%);
+      padding: 26px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .flipbook-loading {
+      padding: 48px 20px;
+      text-align: center;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-color);
+    }
+
+    .flipbook-container {
+      margin: 0 auto;
+      box-shadow: 0 18px 42px rgba(62, 57, 51, 0.22);
+      border-radius: 4px;
+    }
+
+    .book-page {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.22);
+      padding: 24px 24px 36px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 24px rgba(102, 97, 91, 0.05);
+      user-select: none;
+    }
+
+    .book-page.pdf-sheet {
+      padding: 8px 8px 26px;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-page.pdf-sheet img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .book-page.hard-cover {
+      background: linear-gradient(145deg, #ebe2d4 0%, #dfd3c1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 26px;
+      border: 1px solid rgba(102, 97, 91, 0.32);
+    }
+
+    .book-page.hard-cover h3 {
+      font-family: 'Georgia', 'Noto Serif Tamil', serif;
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--text-color);
+      margin-bottom: 12px;
+    }
+
+    .book-page.hard-cover .cover-author {
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    /* Structured & Formatted DOCX Page Typography */
+    .book-page-inner {
+      font-family: 'Georgia', 'Noto Serif Tamil', serif;
+      font-size: 0.92rem;
+      line-height: 1.66;
+      color: var(--text-color);
+      height: 100%;
+      overflow: hidden;
+      text-align: left;
+      word-wrap: break-word;
+    }
+
+    .book-page-inner h1 {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 4px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(102, 97, 91, 0.22);
+      color: var(--text-color);
+    }
+
+    .book-page-inner h2 {
+      font-size: 1.06rem;
+      font-weight: 600;
+      line-height: 1.38;
+      margin: 8px 0 7px;
+      color: var(--text-color);
+    }
+
+    .book-page-inner h3,
+    .book-page-inner h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 6px 0 5px;
+      color: var(--text-color);
+    }
+
+    .book-page-inner p {
+      margin-bottom: 9px;
+      text-align: left;
+    }
+
+    .book-page-inner strong,
+    .book-page-inner b {
+      font-weight: 700;
+      color: #4d4843;
+    }
+
+    .book-page-inner ul,
+    .book-page-inner ol {
+      padding-left: 20px;
+      margin: 4px 0 10px;
+    }
+
+    .book-page-inner li {
+      margin-bottom: 4px;
+    }
+
+    .book-page-inner blockquote {
+      border-left: 3px solid var(--stick-color);
+      padding-left: 10px;
+      margin: 6px 0 10px;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .book-page-inner table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .book-page-inner th,
+    .book-page-inner td {
+      border: 1px solid rgba(102, 97, 91, 0.28);
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .book-page-inner th {
+      background-color: rgba(226, 218, 205, 0.55);
+      font-weight: 600;
+    }
+
+    .book-page-inner img {
+      max-width: 100%;
+      max-height: 170px;
+      object-fit: contain;
+      display: block;
+      margin: 8px auto;
+      border-radius: 6px;
+    }
+
+    .book-page-number {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      opacity: 0.68;
+    }
+
+    .flipbook-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      flex-wrap: wrap;
+    }
+
+    .btn-flip {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.3);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px;
+      transition: background-color 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-flip:hover {
+      background-color: var(--stick-color);
+    }
+
+    .flipbook-page-indicator {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-color);
+      min-width: 108px;
+      text-align: center;
+    }
+
+    .dwell-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(247, 242, 236, 0.94);
+      color: var(--text-color);
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      transition: opacity 0.3s ease;
+    }
+
+    .dwell-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background-color: var(--text-color);
+      transition: width 1.5s linear;
+      z-index: 4;
+    }
+
+    .media-box.dwelling .dwell-progress {
+      width: 100%;
+    }
+
+    /* Audio Waveform Screen */
+    .audio-screen {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #f3ece2 0%, #e5dccf 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 56px;
+      margin-bottom: 12px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      background-color: var(--text-color);
+      border-radius: 4px;
+      opacity: 0.65;
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    .audio-screen.playing .wave-bar {
+      opacity: 1;
+      animation: pulseWave 0.9s infinite ease-in-out alternate;
+    }
+
+    @keyframes pulseWave {
+      0% { transform: scaleY(0.45); }
+      100% { transform: scaleY(1.35); }
+    }
+
+    .audio-play-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--stick-color);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.3);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .audio-screen.awake .audio-play-pill,
+    .audio-screen.playing .audio-play-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bottom Content Box — Strictly #66615b Text */
+    .content-box {
+      padding: 20px 22px 18px;
+      color: var(--text-color);
+      background-color: var(--card-bg);
+    }
+
+    .content-box h2 {
+      font-size: clamp(1.2rem, 3.6vw, 1.42rem);
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: var(--text-color);
+      line-height: 1.42;
+    }
+
+    .content-box p {
+      font-size: clamp(0.95rem, 2.7vw, 1.02rem);
+      color: var(--text-color);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .read-more-cue {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      color: var(--text-color);
+      opacity: 0.82;
+      border-bottom: 1px solid rgba(102, 97, 91, 0.35);
+      padding-bottom: 2px;
+    }
+
+    /* Card Footer: Like & Comment Action Bar */
+    .card-social-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 22px 16px;
+      border-top: 1px solid rgba(102, 97, 91, 0.12);
+      background-color: var(--card-bg);
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+    }
+
+    .social-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-social:hover {
+      background-color: var(--stick-color);
+    }
+
+    .btn-social:active {
+      transform: scale(0.96);
+    }
+
+    .btn-social.liked {
+      background-color: var(--stick-color);
+      border-color: var(--text-color);
+    }
+
+    /* Full Story Modal Comments & Replies Section */
+    .comments-section {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(102, 97, 91, 0.2);
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+    }
+
+    .comments-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .comments-header-bar h3 {
+      font-family: 'Georgia', 'Noto Serif Tamil', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--text-color);
+    }
+
+    .comment-form {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .comment-form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .comment-input,
+    .comment-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(102, 97, 91, 0.28);
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .comment-textarea {
+      min-height: 76px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .btn-comment-submit {
+      background-color: var(--text-color);
+      color: var(--bg-color);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .btn-comment-submit:hover {
+      background-color: #4f4b46;
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comment-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .comment-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-color);
+    }
+
+    .author-tag {
+      background-color: var(--text-color);
+      color: var(--bg-color);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .comment-date {
+      font-size: 0.75rem;
+      opacity: 0.72;
+    }
+
+    .comment-body {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      white-space: pre-line;
+      color: var(--text-color);
+      margin-bottom: 8px;
+    }
+
+    .comment-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-reply-link {
+      background: transparent;
+      border: none;
+      color: var(--text-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.85;
+      padding: 2px 0;
+    }
+
+    .btn-reply-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .btn-delete-comment {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-color);
+      font-size: 0.78rem;
+      opacity: 0.75;
+      cursor: pointer;
+    }
+
+    body.author-mode .btn-delete-comment {
+      display: inline-block;
+    }
+
+    .reply-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg-color);
+      border-radius: 10px;
+      border: 1px solid rgba(102, 97, 91, 0.2);
+    }
+
+    .replies-list {
+      margin-top: 12px;
+      padding-left: 14px;
+      border-left: 2px solid var(--stick-color);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reply-item {
+      background: var(--bg-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    /* Placed Characters & Animations Layer */
+    #stickersLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: visible;
+    }
+
+    .placed-sticker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    body.author-mode .placed-sticker {
+      pointer-events: auto;
+      cursor: grab;
+      outline: 1.5px dashed rgba(102, 97, 91, 0.45);
+      border-radius: 8px;
+      touch-action: none;
+    }
+
+    .placed-sticker img,
+    .placed-sticker video {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .sticker-tools {
+      display: none;
+      position: absolute;
+      top: -38px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-color);
+      border: 1px solid rgba(102, 97, 91, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      gap: 8px;
+      white-space: nowrap;
+      z-index: 30;
+      pointer-events: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    }
+
+    body.author-mode .placed-sticker .sticker-tools {
+      display: flex;
+    }
+
+    .sticker-tools button {
+      background: var(--stick-color);
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .sticker-tools button:hover,
+    .sticker-tools button:active {
+      background: #d8cebe;
+    }
+
+    /* Modals — 90% Viewport Pop-Up for High Readability on Mobile & Desktop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 41, 38, 0.6);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel.story-reader-90 {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      width: 90vw;
+      max-width: 1120px;
+      height: 90vh;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+      position: relative;
+    }
+
+    .modal-panel.form-modal {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      width: 92vw;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 14px;
+      float: right;
+      margin: 14px 14px 0 0;
+      background: rgba(247, 242, 236, 0.95);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.35);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Full Story Media — AUTO-FIT IMAGE (No Cropping!) */
+    .full-story-media {
+      width: 100%;
+      background: #ebe3d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .full-story-media img {
+      width: 100%;
+      height: auto;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .full-story-media video,
+    .full-story-media iframe {
+      width: 100%;
+      height: clamp(230px, 44vh, 480px);
+      object-fit: contain;
+      border: none;
+      display: block;
+    }
+
+    .full-story-body {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(20px, 5vw, 44px) 56px;
+      color: var(--text-color);
+    }
+
+    .full-story-body h2 {
+      font-size: clamp(1.45rem, 4.2vw, 2.1rem);
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: var(--text-color);
+      line-height: 1.4;
+    }
+
+    .full-story-rich-content {
+      font-size: clamp(1.04rem, 2.8vw, 1.18rem);
+      line-height: 1.95;
+      white-space: pre-line;
+      color: var(--text-color);
+    }
+
+    .full-story-rich-content a,
+    .story-references-section a {
+      color: var(--text-color);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .inline-story-embed {
+      margin: 22px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background-color: var(--card-bg);
+      box-shadow: 0 6px 18px rgba(102, 97, 91, 0.06);
+      white-space: normal;
+    }
+
+    .inline-story-embed img {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      background-color: #ebe3d8;
+    }
+
+    .inline-story-embed video {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .inline-story-embed iframe {
+      width: 100%;
+      height: clamp(220px, 38vh, 380px);
+      border: none;
+      display: block;
+    }
+
+    .inline-story-caption {
+      padding: 9px 14px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-color);
+      opacity: 0.84;
+      border-top: 1px solid rgba(102, 97, 91, 0.12);
+    }
+
+    .inline-doc-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    /* References & Links Below Story */
+    .story-references-section {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+    }
+
+    .story-references-section h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 10px;
+    }
+
+    .story-references-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* Story Editor Insert Toolbar inside Add/Edit Modal */
+    .story-insert-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      background-color: var(--stick-color);
+      border: 1px solid rgba(102, 97, 91, 0.28);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .btn-insert-tool {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.28);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+    }
+
+    .btn-insert-tool:hover {
+      background-color: var(--bg-color);
+    }
+
+    .form-group textarea.with-toolbar {
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Forms */
+    .form-container {
+      padding: 26px 22px 34px;
+      font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif;
+    }
+
+    @media (min-width: 600px) {
+      .form-container {
+        padding: 32px 36px 38px;
+      }
+      .content-box {
+        padding: 26px 30px 20px;
+      }
+      .card-social-bar {
+        padding: 12px 30px 18px;
+      }
+    }
+
+    .form-container h3 {
+      font-family: 'Georgia', 'Noto Serif Tamil', serif;
+      font-weight: 400;
+      font-size: 1.38rem;
+      margin-bottom: 18px;
+      color: var(--text-color);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-color);
+    }
+
+    .form-hint {
+      font-size: 0.78rem;
+      opacity: 0.82;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(102, 97, 91, 0.28);
+      background: #fcf9f5;
+      color: var(--text-color);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      background-color: var(--stick-color);
+      color: var(--text-color);
+      border: 1px solid rgba(102, 97, 91, 0.3);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+      min-height: 46px;
+    }
+
+    .btn-submit:active,
+    .btn-submit:hover {
+      background-color: #d8cebe;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Character & Animation Layer -->
+  <div id="stickersLayer"></div>
+
+  <!-- Top Bar: Timeline / Stories Tabs + Author Controls + Last Updated Info -->
+  <header class="top-bar">
+    <nav class="nav-tabs" aria-label="Primary Navigation">
+      <button type="button" class="btn-nav active" id="navTimelineBtn" onclick="switchView('timeline')">Timeline</button>
+      <button type="button" class="btn-nav" id="navStoriesBtn" onclick="switchView('stories')">Stories</button>
+    </nav>
+
+    <div class="top-right-meta">
+      <span class="last-updated" id="lastUpdatedLabel">Last updated: Dec 19, 2026</span>
+    </div>
+
+    <div class="author-controls">
+      <span class="sync-status" id="syncStatus"></span>
+      <button type="button" class="btn-author" onclick="openAddModal()">+ Add Moment</button>
+      <button type="button" class="btn-author" onclick="openStickerModal()">+ Place Character</button>
+      <button type="button" class="btn-author publish-primary" id="publishUpdatedBtn" onclick="publishUpdatedToCloud()">Publish Updated</button>
+      <button type="button" class="btn-author secondary" onclick="exportUpdatedHTML()">Export New HTML</button>
+      <button type="button" class="btn-author secondary" onclick="exitAuthorMode()">Exit Author</button>
+    </div>
+  </header>
+
+  <!-- Soulful Opening in #66615b -->
+  <section class="hero-opening" id="heroSection">
+    <h1 id="heroTitle">Vinod — Unfiltered Thoughts</h1>
+    <p id="heroSubtitle">இங்கே எந்த mask-உம் இல்லை, filter-உம் இல்லை. என் மனசுக்குத் தோணுறத அப்படியே, என் inner voice-ஆ இங்கே கொட்டி வெச்சிருக்கேன். யாருக்காகவும் மாத்திப் பேசாம, மனசுல இருக்குறத அப்படியே சொல்லும் ஒரு சின்ன இடம்.</p>
+  </section>
+
+  <!-- TIMELINE VIEW -->
+  <main class="timeline-wrapper" id="timelineView">
+    <div class="ice-cream-stick" aria-hidden="true"></div>
+    <div id="timelineContainer"></div>
+  </main>
+
+  <!-- STORIES LIBRARY VIEW (Folders -> DOCX & PDF Downloadable) -->
+  <section id="storiesView" aria-label="Stories Library">
+    <div class="stories-header-bar">
+      <div class="stories-breadcrumb" id="storiesBreadcrumb"></div>
+      <div class="stories-author-actions" id="storiesAuthorActions"></div>
+    </div>
+    <div id="storiesContentArea"></div>
+  </section>
+
+  <!-- Full Story + 3D Book Flipper (PDF & DOCX) + Like & Comments Modal (90% Screen Size) -->
+  <div class="modal-backdrop" id="storyModal" onclick="closeStoryModal(event)">
+    <div class="modal-panel story-reader-90" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeStoryModal()" aria-label="Close">&times;</button>
+      <div id="modalMediaArea"></div>
+      <div class="full-story-body">
+        <h2 id="modalTitle"></h2>
+        <div class="full-story-rich-content" id="modalStoryText"></div>
+
+        <!-- References & Links Below Story -->
+        <div class="story-references-section" id="modalReferencesBox" style="display:none;">
+          <h4>References &amp; Links</h4>
+          <ul class="story-references-list" id="modalReferencesList"></ul>
+        </div>
+
+        <!-- Likes & Comments Section -->
+        <div class="comments-section" id="modalCommentsSection">
+          <div class="comments-header-bar">
+            <h3 id="commentsHeading">Reflections & Comments</h3>
+            <button type="button" class="btn-social" id="modalLikeBtn" onclick="toggleLikeFromModal()">
+              ♡ Like (0)
+            </button>
+          </div>
+
+          <form class="comment-form" id="newCommentForm" onsubmit="handleAddComment(event)">
+            <div class="comment-form-row">
+              <input
+                type="text"
+                id="commentAuthorName"
+                class="comment-input"
+                required
+                placeholder="Your Name (Required)..."
+              />
+            </div>
+            <textarea
+              id="commentBodyText"
+              class="comment-textarea"
+              required
+              placeholder="Write a thoughtful comment..."
+            ></textarea>
+            <button type="submit" class="btn-comment-submit" id="postCommentBtn">Post Comment</button>
+          </form>
+
+          <div class="comment-list" id="modalCommentList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Story File to Folder Modal (DOCX & PDF Downloadable) -->
+  <div class="modal-backdrop" id="storyFileModal" onclick="closeStoryFileModal(event)">
+    <div class="modal-panel form-modal" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeStoryFileModal()" aria-label="Close">&times;</button>
+      <div class="form-container">
+        <h3>Add Story File to Folder</h3>
+        <form id="storyFileForm" onsubmit="handleSaveStoryFile(event)">
+          <div class="form-group">
+            <label>Story Title (English / தமிழ்)</label>
+            <input type="text" id="sfTitle" required placeholder="e.g., பாகம் 1 — செங்கொடியும் சிகரெட் புகையும்" />
+          </div>
+
+          <div class="form-group">
+            <label>Short Note (Optional)</label>
+            <input type="text" id="sfDesc" placeholder="Brief summary or episode note..." />
+          </div>
+
+          <div class="form-group">
+            <label>Upload PDF (.pdf) or Paste Link</label>
+            <input type="text" id="sfPdfUrl" placeholder="Paste hosted PDF URL (optional)..." />
+            <input type="file" id="sfPdfFile" accept=".pdf,application/pdf" style="margin-top:8px;" />
+          </div>
+
+          <div class="form-group">
+            <label>Upload Word (.docx) or Paste Link</label>
+            <input type="text" id="sfDocxUrl" placeholder="Paste hosted DOCX URL (optional)..." />
+            <input type="file" id="sfDocxFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="margin-top:8px;" />
+          </div>
+
+          <button type="submit" class="btn-submit" id="sfSubmitBtn">Save Story File</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Moment Modal -->
+  <div class="modal-backdrop" id="addModal" onclick="closeAddModal(event)">
+    <div class="modal-panel form-modal" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeAddModal()" aria-label="Close">&times;</button>
+      <div class="form-container">
+        <h3 id="momentModalHeading">Add a New Moment</h3>
+        <form id="momentForm" onsubmit="handleSaveMoment(event)">
+          <input type="hidden" id="editingMomentId" value="" />
+
+          <div class="form-group">
+            <label>Media Format</label>
+            <select id="mediaType" onchange="toggleMediaInputs()">
+              <option value="image">Picture (Still Image / GIF)</option>
+              <option value="motion">Motion Picture (MP4 / WebM Loop)</option>
+              <option value="youtube">Video (YouTube Link)</option>
+              <option value="audio">Audio Wave Screen</option>
+              <option value="book">Interactive 3D Flip Book (PDF / DOCX)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="urlInputGroup">
+            <label id="urlLabel">Upload File or Paste Link</label>
+            <input type="text" id="mediaUrl" placeholder="Paste image, YouTube, PDF, or DOCX URL..." />
+            <input type="file" id="mediaFile" accept="image/*,video/*,audio/*,.pdf,.docx" style="margin-top:8px;" />
+            <div class="form-hint" id="mediaSizeTip">
+              Pictures automatically adjust to fit the page without cropping. PDF &amp; DOCX open as an interactive 3D flip book.
+            </div>
+            <div class="form-hint" id="editMediaHint" style="display:none;">
+              Leave blank to keep your existing file/link unchanged.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Title (English / தமிழ்)</label>
+            <input type="text" id="postTitle" required placeholder="A quiet title or தமிழ் தலைப்பு..." />
+          </div>
+
+          <div class="form-group">
+            <label>Full Story / Book Introduction (English / தமிழ்)</label>
+            <div class="story-insert-bar">
+              <button type="button" class="btn-insert-tool" onclick="insertStoryLink()">+ Link / Reference</button>
+              <button type="button" class="btn-insert-tool" onclick="triggerInlineUpload('image')">+ Inline Image</button>
+              <button type="button" class="btn-insert-tool" onclick="insertInlineYouTube()">+ Inline YouTube</button>
+              <button type="button" class="btn-insert-tool" onclick="triggerInlineUpload('doc')">+ Inline PDF / DOCX</button>
+            </div>
+            <input type="file" id="inlineStoryFileInput" style="display:none;" onchange="handleInlineStoryFile(event)" />
+            <textarea id="postStory" class="with-toolbar" required placeholder="Write the story... Use the buttons above to insert links, images, videos, or PDF/DOCX right inside your story."></textarea>
+            <div class="form-hint">
+              Place cursor where you want media or a link inside the story, then click a button above. Plain URLs also become clickable automatically.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>References &amp; Links Below Story (Optional — one per line)</label>
+            <textarea id="postReferences" style="min-height:76px;" placeholder="Book Reference | https://example.com&#10;https://another-reference-link.com"></textarea>
+            <div class="form-hint">
+              Format as <strong>Title | https://link</strong> or paste a direct URL on each line.
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="momentSubmitBtn">Place on Timeline</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Place Character / Animation Modal -->
+  <div class="modal-backdrop" id="stickerModal" onclick="closeStickerModal(event)">
+    <div class="modal-panel form-modal" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeStickerModal()" aria-label="Close">&times;</button>
+      <div class="form-container">
+        <h3>Place a Character or Animation Anywhere</h3>
+        <form id="stickerForm" onsubmit="handleAddSticker(event)">
+          <div class="form-group">
+            <label>Character / Animation Type</label>
+            <select id="stickerType">
+              <option value="image">Image / Transparent PNG / Animated GIF</option>
+              <option value="video">Looping Motion Video (WebM / MP4)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Upload File or Paste Link</label>
+            <input type="text" id="stickerUrl" placeholder="Paste PNG, GIF, or WebM URL..." />
+            <input type="file" id="stickerFile" accept="image/*,video/webm,video/mp4" style="margin-top:8px;" />
+          </div>
+
+          <div class="form-group">
+            <label>Initial Width (px)</label>
+            <input type="number" id="stickerWidth" value="110" min="40" max="450" />
+          </div>
+
+          <p class="form-hint" style="margin-bottom:14px;">
+            After placing, drag the character anywhere on the page, then click Publish Updated.
+          </p>
+
+          <button type="submit" class="btn-submit">Place on Page</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script id="moments-data" type="application/json">
+    {
+      "lastUpdated": "Dec 19, 2026",
+      "heroTitle": "Vinod — Unfiltered Thoughts",
+      "heroSubtitle": "இங்கே எந்த mask-உம் இல்லை, filter-உம் இல்லை. என் மனசுக்குத் தோணுறத அப்படியே, என் inner voice-ஆ இங்கே கொட்டி வெச்சிருக்கேன். யாருக்காகவும் மாத்திப் பேசாம, மனசுல இருக்குறத அப்படியே சொல்லும் ஒரு சின்ன இடம்.",
+      "moments": [
+        {
+          "id": 1,
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+          "title": "Light Across Still Water — அமைதியின் ஓரம்",
+          "story": "There are certain mornings when the horizon asks nothing of you. No schedule, no urgency—only the soft reminder that clarity arrives when the surface stops trembling.\n\nஅலைகள் அடங்கும் கணத்தில் தான் தெளிவு பிறக்கிறது. அவசரமில்லாத ஒரு பொழுதில் நின்று கவனிக்கும்போது, வாழ்க்கையின் சிறு கவலைகள் தாமே கரைந்து போகின்றன.",
+          "references": "",
+          "likes": 0,
+          "comments": []
+        },
+        {
+          "id": 2,
+          "type": "youtube",
+          "youtubeId": "jfKfPfyJRdk",
+          "title": "Rain Against an Evening Window",
+          "story": "Stay still over this frame for a moment and the scene awakens.\n\nSometimes a moving image carries the exact rhythm of an afternoon you never want to forget—soft rain, warm indoor light, and unhurried thoughts drifting from one memory to the next.",
+          "references": "",
+          "likes": 0,
+          "comments": []
+        },
+        {
+          "id": 3,
+          "type": "audio",
+          "audioUrl": "",
+          "title": "Unspoken Notes & Evening Hum",
+          "story": "Rest your cursor or finger over the waveform for a moment until the Listen control appears.\n\nSound holds memory differently than photographs. A single resonant chord or familiar cadence can bring back an entire room, the warmth of a conversation, and the stillness that followed.",
+          "references": "",
+          "likes": 0,
+          "comments": []
+        }
+      ],
+      "stickers": [],
+      "storyFolders": []
+    }
+  </script>
+
+  <script>
+    /* ============================================================
+       SUPABASE CLOUD CONNECTION (Pre-Configured RPC Mode v2.8)
+       ============================================================ */
+    const SUPABASE_URL = "https://bzosaqvfuvepbfocijny.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sihV3P9mGsYFMXg7fYb-2g_monE6IfZ";
+    const SUPABASE_BUCKET = "timeline-media";
+
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const DWELL_TIME_MS = 1500;
+    const AUTHOR_PIN = "1234"; // Change this PIN to your personal code
+    const LIKED_STORAGE_KEY = "timeless_reflections_liked_ids";
+
+    const cleanSupabaseUrl = SUPABASE_URL.replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "");
+    const isSupabaseConnected = Boolean(cleanSupabaseUrl && SUPABASE_PUBLISHABLE_KEY);
+
+    const rawData = JSON.parse(document.getElementById('moments-data').textContent);
+    let moments = (rawData.moments || []).map(normalizeMoment);
+    let stickers = rawData.stickers || [];
+    let storyFolders = Array.isArray(rawData.storyFolders) ? rawData.storyFolders : [];
+    let lastUpdated = rawData.lastUpdated || "Dec 19, 2026";
+    let heroTitle = rawData.heroTitle || "Vinod — Unfiltered Thoughts";
+    let heroSubtitle = rawData.heroSubtitle || "இங்கே எந்த mask-உம் இல்லை, filter-உம் இல்லை. என் மனசுக்குத் தோணுறத அப்படியே, என் inner voice-ஆ இங்கே கொட்டி வெச்சிருக்கேன். யாருக்காகவும் மாத்திப் பேசாம, மனசுல இருக்குறத அப்படியே சொல்லும் ஒரு சின்ன இடம்.";
+
+    let activeView = 'timeline';
+    let activeFolderId = null;
+    let activeStoryId = null;
+    let activeReplyCommentId = null;
+    let activePageFlip = null;
+    let pendingInlineUploadKind = 'image';
+
+    const heroTitleEl = document.getElementById('heroTitle');
+    const heroSubtitleEl = document.getElementById('heroSubtitle');
+    const syncStatusEl = document.getElementById('syncStatus');
+
+    function normalizeMoment(m) {
+      return {
+        ...m,
+        references: typeof m.references === 'string' ? m.references : '',
+        likes: typeof m.likes === 'number' ? m.likes : 0,
+        comments: Array.isArray(m.comments) ? m.comments.map(c => ({
+          ...c,
+          replies: Array.isArray(c.replies) ? c.replies : []
+        })) : []
+      };
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function detectBookFormat(item) {
+      const hint = `${item.fileName || ''} ${item.url || ''}`.toLowerCase();
+      if (hint.includes('.pdf') || hint.startsWith('data:application/pdf')) return 'pdf';
+      return 'docx';
+    }
+
+    function stripInlineTagsForPreview(storyText) {
+      return String(storyText || '')
+        .replace(/\[\[IMG:([^|\]]+)(?:\|([^\]]*))?\]\]/g, '')
+        .replace(/\[\[YT:([^\]]+)\]\]/g, '')
+        .replace(/\[\[DOC:([^|\]]+)(?:\|([^\]]*))?\]\]/g, '')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    function renderRichStoryHTML(storyText) {
+      let safe = escapeHTML(storyText || '');
+
+      safe = safe.replace(/\[\[IMG:([^|\]]+)(?:\|([^\]]*))?\]\]/g, (_, url, caption) => {
+        const capHtml = caption ? `<div class="inline-story-caption">${caption}</div>` : '';
+        return `<div class="inline-story-embed"><img src="${url.trim()}" alt="${caption || 'Story visual'}" loading="lazy" />${capHtml}</div>`;
+      });
+
+      safe = safe.replace(/\[\[YT:([^\]]+)\]\]/g, (_, rawId) => {
+        const ytId = extractYouTubeId(rawId.trim());
+        return `<div class="inline-story-embed"><iframe src="https://www.youtube.com/embed/${ytId}" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+      });
+
+      safe = safe.replace(/\[\[DOC:([^|\]]+)(?:\|([^\]]*))?\]\]/g, (_, url, title) => {
+        const cleanUrl = url.trim();
+        const isPdf = cleanUrl.toLowerCase().includes('.pdf') || cleanUrl.startsWith('data:application/pdf');
+        const label = title ? title.trim() : (isPdf ? 'Attached PDF Document' : 'Attached DOCX Document');
+        return `
+          <div class="inline-story-embed">
+            <div class="inline-doc-pill">
+              <span>${isPdf ? '📕' : '📘'} <strong>${label}</strong></span>
+              <a href="${cleanUrl}" download="${label}" target="_blank" rel="noopener noreferrer" class="btn-flip">Download ${isPdf ? 'PDF' : 'DOCX'} ⬇</a>
+            </div>
+          </div>
+        `;
+      });
+
+      safe = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+      });
+
+      safe = safe.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+)/g, (_, prefix, url) => {
+        return `${prefix}<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+      });
+
+      return safe;
+    }
+
+    function getLikedIds() {
+      try {
+        return JSON.parse(localStorage.getItem(LIKED_STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function isMomentLiked(id) {
+      return getLikedIds().includes(Number(id));
+    }
+
+    function setMomentLiked(id, liked) {
+      const current = new Set(getLikedIds().map(Number));
+      if (liked) current.add(Number(id));
+      else current.delete(Number(id));
+      localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...current]));
+    }
+
+    function getTotalCommentCount(item) {
+      const comments = item.comments || [];
+      let total = comments.length;
+      comments.forEach(c => {
+        total += (c.replies || []).length;
+      });
+      return total;
+    }
+
+    function isAuthorMode() {
+      return document.body.classList.contains('author-mode');
+    }
+
+    function showSyncStatus(msg) {
+      if (!syncStatusEl) return;
+      syncStatusEl.textContent = msg;
+      syncStatusEl.classList.add('visible');
+    }
+
+    /* ============================================================
+       VIEW SWITCHING: TIMELINE vs. STORIES LIBRARY
+       ============================================================ */
+    function switchView(viewName) {
+      activeView = viewName;
+      const timelineView = document.getElementById('timelineView');
+      const storiesView = document.getElementById('storiesView');
+      const heroSection = document.getElementById('heroSection');
+      const stickersLayer = document.getElementById('stickersLayer');
+      const navTimelineBtn = document.getElementById('navTimelineBtn');
+      const navStoriesBtn = document.getElementById('navStoriesBtn');
+
+      if (viewName === 'stories') {
+        timelineView.style.display = 'none';
+        heroSection.style.display = 'none';
+        stickersLayer.style.display = 'none';
+        storiesView.style.display = 'block';
+        navTimelineBtn.classList.remove('active');
+        navStoriesBtn.classList.add('active');
+        activeFolderId = null;
+        renderStoriesView();
+      } else {
+        timelineView.style.display = 'block';
+        heroSection.style.display = 'block';
+        stickersLayer.style.display = 'block';
+        storiesView.style.display = 'none';
+        navTimelineBtn.classList.add('active');
+        navStoriesBtn.classList.remove('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStoriesView() {
+      const breadcrumbEl = document.getElementById('storiesBreadcrumb');
+      const actionsEl = document.getElementById('storiesAuthorActions');
+      const contentEl = document.getElementById('storiesContentArea');
+
+      if (!activeFolderId) {
+        breadcrumbEl.innerHTML = `<h2>Stories</h2>`;
+        actionsEl.innerHTML = `<button type="button" class="btn-author" onclick="promptNewStoryFolder()">+ New Folder</button>`;
+
+        if (storyFolders.length === 0) {
+          contentEl.innerHTML = `
+            <p style="opacity:0.78; padding:28px 0;">
+              No story folders yet.${isAuthorMode() ? ' Click <strong>+ New Folder</strong> to create your first folder.' : ''}
+            </p>
+          `;
+          return;
+        }
+
+        contentEl.innerHTML = `
+          <div class="folders-grid">
+            ${storyFolders.map((folder) => {
+              const count = (folder.items || []).length;
+              return `
+                <div class="folder-card" onclick="openStoryFolder(${folder.id})">
+                  <button type="button" class="folder-delete-btn" onclick="deleteStoryFolder(event, ${folder.id})">Delete</button>
+                  <span class="folder-icon">📁</span>
+                  <div class="folder-name">${escapeHTML(folder.name)}</div>
+                  <div class="folder-meta">${count} ${count === 1 ? 'story' : 'stories'}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const folder = storyFolders.find(f => Number(f.id) === Number(activeFolderId));
+        if (!folder) {
+          activeFolderId = null;
+          renderStoriesView();
+          return;
+        }
+
+        breadcrumbEl.innerHTML = `
+          <button type="button" class="btn-doc-action" onclick="backToStoryFolders()">← Folders</button>
+          <h2>${escapeHTML(folder.name)}</h2>
+        `;
+        actionsEl.innerHTML = `<button type="button" class="btn-author" onclick="openStoryFileModal()">+ Upload Story (PDF / DOCX)</button>`;
+
+        const items = folder.items || [];
+        if (items.length === 0) {
+          contentEl.innerHTML = `
+            <p style="opacity:0.78; padding:28px 0;">
+              This folder is empty.${isAuthorMode() ? ' Click <strong>+ Upload Story (PDF / DOCX)</strong> to add downloadable stories.' : ''}
+            </p>
+          `;
+          return;
+        }
+
+        contentEl.innerHTML = `
+          <div class="story-files-list">
+            ${items.map((st) => {
+              const hasPdf = Boolean(st.pdfUrl);
+              const hasDocx = Boolean(st.docxUrl);
+              const primaryPreview = hasPdf
+                ? `<button type="button" class="btn-doc-action primary" onclick="previewStoryFile('pdf', ${folder.id}, ${st.id})">📖 Flip PDF</button>`
+                : (hasDocx ? `<button type="button" class="btn-doc-action primary" onclick="previewStoryFile('docx', ${folder.id}, ${st.id})">📖 Flip DOCX</button>` : '');
+
+              const pdfBtn = hasPdf
+                ? `<a class="btn-doc-action" href="${escapeHTML(st.pdfUrl)}" download="${escapeHTML(st.title)}.pdf" target="_blank" rel="noopener noreferrer">⬇ PDF</a>`
+                : '';
+              const docxBtn = hasDocx
+                ? `<a class="btn-doc-action" href="${escapeHTML(st.docxUrl)}" download="${escapeHTML(st.title)}.docx" target="_blank" rel="noopener noreferrer">⬇ DOCX</a>`
+                : '';
+              const deleteBtn = isAuthorMode()
+                ? `<button type="button" class="btn-doc-action" onclick="deleteStoryFile(event, ${folder.id}, ${st.id})">Delete</button>`
+                : '';
+
+              return `
+                <div class="story-file-card">
+                  <div class="story-file-info">
+                    <div class="story-file-title">${escapeHTML(st.title)}</div>
+                    ${st.desc ? `<div class="story-file-desc">${escapeHTML(st.desc)}</div>` : ''}
+                  </div>
+                  <div class="story-file-actions">
+                    ${primaryPreview}
+                    ${pdfBtn}
+                    ${docxBtn}
+                    ${deleteBtn}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function openStoryFolder(folderId) {
+      activeFolderId = Number(folderId);
+      renderStoriesView();
+    }
+
+    function backToStoryFolders() {
+      activeFolderId = null;
+      renderStoriesView();
+    }
+
+    async function promptNewStoryFolder() {
+      const name = prompt("Enter new Story Folder name (e.g., ஐந்திணை நாடு or Short Stories):");
+      if (!name || !name.trim()) return;
+      storyFolders.push({
+        id: Date.now(),
+        name: name.trim(),
+        items: []
+      });
+      updateTimestamp();
+      renderStoriesView();
+      await saveToSupabase();
+    }
+
+    async function deleteStoryFolder(event, folderId) {
+      event.stopPropagation();
+      if (!confirm("Delete this folder and all stories inside it?")) return;
+      storyFolders = storyFolders.filter(f => Number(f.id) !== Number(folderId));
+      updateTimestamp();
+      renderStoriesView();
+      await saveToSupabase();
+    }
+
+    function openStoryFileModal() {
+      document.getElementById('storyFileForm').reset();
+      document.getElementById('storyFileModal').classList.add('open');
+    }
+
+    function closeStoryFileModal() {
+      document.getElementById('storyFileModal').classList.remove('open');
+    }
+
+    async function handleSaveStoryFile(e) {
+      e.preventDefault();
+      if (!activeFolderId) return;
+      const folder = storyFolders.find(f => Number(f.id) === Number(activeFolderId));
+      if (!folder) return;
+
+      const btn = document.getElementById('sfSubmitBtn');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Uploading & Saving...";
+
+      try {
+        const title = document.getElementById('sfTitle').value.trim();
+        const desc = document.getElementById('sfDesc').value.trim();
+        const pdfFile = document.getElementById('sfPdfFile').files[0];
+        const docxFile = document.getElementById('sfDocxFile').files[0];
+        const pdfInputUrl = document.getElementById('sfPdfUrl').value.trim();
+        const docxInputUrl = document.getElementById('sfDocxUrl').value.trim();
+
+        const pdfUrl = await resolveUploadedMedia(pdfFile, pdfInputUrl);
+        const docxUrl = await resolveUploadedMedia(docxFile, docxInputUrl);
+
+        if (!pdfUrl && !docxUrl) {
+          alert("Please upload or paste at least one PDF or DOCX file.");
+          return;
+        }
+
+        if (!Array.isArray(folder.items)) folder.items = [];
+        folder.items.push({
+          id: Date.now(),
+          title,
+          desc,
+          pdfUrl: pdfUrl || '',
+          docxUrl: docxUrl || ''
+        });
+
+        updateTimestamp();
+        renderStoriesView();
+        await saveToSupabase();
+        closeStoryFileModal();
+      } catch (err) {
+        alert("Story upload failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    }
+
+    async function deleteStoryFile(event, folderId, fileId) {
+      event.stopPropagation();
+      if (!confirm("Remove this story file?")) return;
+      const folder = storyFolders.find(f => Number(f.id) === Number(folderId));
+      if (!folder) return;
+      folder.items = (folder.items || []).filter(st => Number(st.id) !== Number(fileId));
+      updateTimestamp();
+      renderStoriesView();
+      await saveToSupabase();
+    }
+
+    function previewStoryFile(format, folderId, fileId) {
+      const folder = storyFolders.find(f => Number(f.id) === Number(folderId));
+      if (!folder) return;
+      const st = (folder.items || []).find(item => Number(item.id) === Number(fileId));
+      if (!st) return;
+
+      activeStoryId = null;
+      if (activePageFlip) {
+        try { activePageFlip.destroy(); } catch {}
+        activePageFlip = null;
+      }
+
+      const mediaArea = document.getElementById('modalMediaArea');
+      const targetUrl = format === 'pdf' ? st.pdfUrl : st.docxUrl;
+      const fakeItem = {
+        type: 'book',
+        title: st.title,
+        url: targetUrl,
+        fileName: format === 'pdf' ? 'story.pdf' : 'story.docx'
+      };
+
+      mediaArea.innerHTML = '';
+      renderDocxFlipbook(fakeItem, mediaArea);
+
+      document.getElementById('modalTitle').textContent = st.title;
+      document.getElementById('modalStoryText').innerHTML = st.desc ? renderRichStoryHTML(st.desc) : '';
+      document.getElementById('modalReferencesBox').style.display = 'none';
+      document.getElementById('modalCommentsSection').style.display = 'none';
+
+      document.getElementById('storyModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function applyStateToUI() {
+      heroTitleEl.textContent = heroTitle;
+      heroSubtitleEl.textContent = heroSubtitle;
+      document.getElementById('lastUpdatedLabel').textContent = `Last updated: ${lastUpdated}`;
+      renderTimeline();
+      renderStickers();
+      if (activeView === 'stories') renderStoriesView();
+      if (activeStoryId !== null) renderModalSocialState(activeStoryId);
+    }
+
+    /* Load live data via Supabase RPC */
+    async function loadFromSupabase() {
+      if (!isSupabaseConnected) return;
+      try {
+        const res = await fetch(`${cleanSupabaseUrl}/rest/v1/rpc/get_timeline_state`, {
+          method: 'POST',
+          cache: 'no-store',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({})
+        });
+        if (!res.ok) return;
+        const cloud = await res.json();
+        if (cloud && Array.isArray(cloud.moments)) {
+          moments = cloud.moments.map(normalizeMoment);
+          stickers = cloud.stickers || [];
+          storyFolders = Array.isArray(cloud.storyFolders) ? cloud.storyFolders : [];
+          lastUpdated = cloud.lastUpdated || lastUpdated;
+          heroTitle = cloud.heroTitle || heroTitle;
+          heroSubtitle = cloud.heroSubtitle || heroSubtitle;
+          applyStateToUI();
+        }
+      } catch (err) {
+        console.warn("Supabase read fallback to embedded data:", err);
+      }
+    }
+
+    /* Save full timeline state via Supabase RPC (Author Mode) */
+    async function saveToSupabase() {
+      if (!isSupabaseConnected) return false;
+      heroTitle = heroTitleEl.textContent.trim();
+      heroSubtitle = heroSubtitleEl.textContent.trim();
+      showSyncStatus("Publishing to Cloud...");
+      try {
+        const new_payload = { lastUpdated, heroTitle, heroSubtitle, moments, stickers, storyFolders };
+        const res = await fetch(`${cleanSupabaseUrl}/rest/v1/rpc/save_timeline_state`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({ new_payload })
+        });
+        if (res.ok) {
+          showSyncStatus(`Published to Cloud ✓ (${moments.length} posts)`);
+          return true;
+        }
+        const errBody = await res.text();
+        showSyncStatus(`Cloud error (${res.status})`);
+        alert(`Supabase RPC could not save (HTTP ${res.status}):\n${errBody}`);
+        return false;
+      } catch (err) {
+        showSyncStatus("Offline — use Export New HTML");
+        return false;
+      }
+    }
+
+    /* Save visitor interaction (Like / Comment / Reply) atomically via Supabase RPC */
+    async function syncInteractionToSupabase(targetMomentId, actionType, interactionData = {}) {
+      if (!isSupabaseConnected) return false;
+      try {
+        const res = await fetch(`${cleanSupabaseUrl}/rest/v1/rpc/interact_timeline`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({
+            target_moment_id: Number(targetMomentId),
+            action_type: actionType,
+            interaction_data: interactionData
+          })
+        });
+        if (res.ok) {
+          const updatedCloud = await res.json();
+          if (updatedCloud && Array.isArray(updatedCloud.moments)) {
+            moments = updatedCloud.moments.map(normalizeMoment);
+            applyStateToUI();
+          }
+          return true;
+        }
+        return false;
+      } catch {
+        return false;
+      }
+    }
+
+    async function publishUpdatedToCloud() {
+      const btn = document.getElementById('publishUpdatedBtn');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+      updateTimestamp();
+      const ok = await saveToSupabase();
+      btn.disabled = false;
+      btn.textContent = ok ? "Published ✓" : prevText;
+      setTimeout(() => { btn.textContent = prevText; }, 2200);
+    }
+
+    async function uploadFileToSupabase(file) {
+      const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const uploadUrl = `${cleanSupabaseUrl}/storage/v1/object/${SUPABASE_BUCKET}/${safeName}`;
+      showSyncStatus("Uploading media...");
+      const res = await fetch(uploadUrl, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_PUBLISHABLE_KEY,
+          'Content-Type': file.type || 'application/octet-stream',
+          'x-upsert': 'true'
+        },
+        body: file
+      });
+      if (!res.ok) {
+        const errBody = await res.text();
+        throw new Error(`Storage upload failed (${res.status}): ${errBody}`);
+      }
+      return `${cleanSupabaseUrl}/storage/v1/object/public/${SUPABASE_BUCKET}/${safeName}`;
+    }
+
+    function enableAuthorMode() {
+      document.body.classList.add('author-mode');
+      heroTitleEl.contentEditable = "true";
+      heroSubtitleEl.contentEditable = "true";
+      showSyncStatus("Connected: Supabase Live (v2.8)");
+      if (activeStoryId !== null) renderModalSocialState(activeStoryId);
+      if (activeView === 'stories') renderStoriesView();
+    }
+
+    function exitAuthorMode() {
+      document.body.classList.remove('author-mode');
+      heroTitleEl.contentEditable = "false";
+      heroSubtitleEl.contentEditable = "false";
+      const url = new URL(window.location);
+      url.searchParams.delete('author');
+      window.history.replaceState({}, '', url);
+      if (activeStoryId !== null) renderModalSocialState(activeStoryId);
+      if (activeView === 'stories') renderStoriesView();
+    }
+
+    heroTitleEl.addEventListener('blur', async () => {
+      if (heroTitleEl.textContent.trim() !== heroTitle) {
+        heroTitle = heroTitleEl.textContent.trim();
+        updateTimestamp();
+        await saveToSupabase();
+      }
+    });
+    heroSubtitleEl.addEventListener('blur', async () => {
+      if (heroSubtitleEl.textContent.trim() !== heroSubtitle) {
+        heroSubtitle = heroSubtitleEl.textContent.trim();
+        updateTimestamp();
+        await saveToSupabase();
+      }
+    });
+
+    if (new URLSearchParams(window.location.search).get('author') === 'true') {
+      enableAuthorMode();
+    }
+
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById('lastUpdatedLabel').addEventListener('click', () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => { clickCount = 0; }, 700);
+      if (clickCount === 3) {
+        clickCount = 0;
+        const entered = prompt("Enter Author PIN:");
+        if (entered === AUTHOR_PIN) {
+          enableAuthorMode();
+        }
+      }
+    });
+
+    function updateTimestamp() {
+      const now = new Date();
+      lastUpdated = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById('lastUpdatedLabel').textContent = `Last updated: ${lastUpdated}`;
+    }
+
+    let activeAudio = null;
+    let synthCtx = null;
+
+    function extractYouTubeId(url) {
+      if (!url) return 'jfKfPfyJRdk';
+      const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+      const match = url.match(regExp);
+      return (match && match[2].length === 11) ? match[2] : url;
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = '';
+
+      moments.forEach((item) => {
+        const article = document.createElement('article');
+        article.className = 'timeline-item';
+
+        let mediaHtml = '';
+        let mediaBoxClass = 'media-box fixed-ratio';
+        const isPdfBook = item.type === 'book' && detectBookFormat(item) === 'pdf';
+
+        if (item.type === 'image') {
+          mediaBoxClass = 'media-box';
+          mediaHtml = `<img src="${item.url}" alt="${escapeHTML(item.title)}" class="fit-auto" loading="lazy" />`;
+        } else if (item.type === 'motion') {
+          mediaHtml = `<video src="${item.url}" muted loop playsinline></video>`;
+        } else if (item.type === 'youtube') {
+          const thumb = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+          mediaHtml = `
+            <img src="${thumb}" alt="${escapeHTML(item.title)}" class="yt-thumb" />
+            <span class="dwell-hint">Hold still to preview</span>
+            <div class="dwell-progress"></div>
+          `;
+        } else if (item.type === 'audio') {
+          const bars = Array.from({ length: 26 }, (_, i) => {
+            const h = 14 + Math.round(Math.abs(Math.sin(i * 0.65)) * 38);
+            return `<span class="wave-bar" style="height:${h}px; animation-delay:${(i % 7) * 0.1}s"></span>`;
+          }).join('');
+          mediaHtml = `
+            <div class="audio-screen" id="audio-screen-${item.id}">
+              <div class="wave-bars">${bars}</div>
+              <button type="button" class="audio-play-pill" onclick="toggleAudioPlay(event, ${item.id})">
+                ▶ Listen
+              </button>
+            </div>
+            <span class="dwell-hint">Hold still to awaken audio</span>
+            <div class="dwell-progress"></div>
+          `;
+        } else if (item.type === 'book') {
+          mediaHtml = `
+            <div class="book-cover-screen">
+              <div class="book-cover-artifact">
+                <span class="book-cover-tag">${isPdfBook ? 'Interactive Flip Book · PDF' : 'Interactive Flip Book · DOCX'}</span>
+                <div class="book-cover-title">${escapeHTML(item.title)}</div>
+                <span class="book-cover-action">📖 Flip through pages</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const liked = isMomentLiked(item.id);
+        const likeCount = item.likes || 0;
+        const commentCount = getTotalCommentCount(item);
+        const cueLabel = item.type === 'book' ? 'Open & flip book' : 'Open full story';
+        const previewText = stripInlineTagsForPreview(item.story);
+
+        article.innerHTML = `
+          <div class="story-card" onclick="openStoryModal(${item.id})">
+            <div class="card-author-actions">
+              <button type="button" class="btn-card-action" onclick="openEditModal(event, ${item.id})">Edit</button>
+              <button type="button" class="btn-card-action" onclick="deleteMoment(event, ${item.id})">Delete</button>
+            </div>
+            <div class="${mediaBoxClass}" data-id="${item.id}" data-type="${item.type}">
+              ${mediaHtml}
+            </div>
+            <div class="content-box">
+              <h2>${escapeHTML(item.title)}</h2>
+              <p>${escapeHTML(previewText)}</p>
+              <span class="read-more-cue">${cueLabel}</span>
+            </div>
+            <div class="card-social-bar" onclick="event.stopPropagation()">
+              <div class="social-btn-group">
+                <button
+                  type="button"
+                  class="btn-social ${liked ? 'liked' : ''}"
+                  onclick="toggleLike(event, ${item.id})"
+                >
+                  ${liked ? '♥' : '♡'} Like (${likeCount})
+                </button>
+                <button
+                  type="button"
+                  class="btn-social"
+                  onclick="openStoryModal(${item.id}, true)"
+                >
+                  💬 Comment (${commentCount})
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(article);
+        attachDwellBehavior(article.querySelector('.media-box'), item);
+      });
+    }
+
+    /* ============================================================
+       TRUE 3D PAGE-FLIP ENGINE FOR BOTH PDF & STRUCTURED DOCX
+       ============================================================ */
+    function dataURLToArrayBuffer(dataUrl) {
+      const base64 = dataUrl.split(',')[1];
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    async function fetchDocumentArrayBuffer(url) {
+      if (url.startsWith('data:')) {
+        return dataURLToArrayBuffer(url);
+      }
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Could not fetch file (HTTP ${response.status})`);
+      return await response.arrayBuffer();
+    }
+
+    function paginateHtmlByMeasuredHeight(htmlString, innerWidthPx, maxInnerHeightPx) {
+      const measurer = document.createElement('div');
+      measurer.className = 'book-page-inner';
+      measurer.style.position = 'fixed';
+      measurer.style.left = '-9999px';
+      measurer.style.top = '0';
+      measurer.style.width = `${innerWidthPx}px`;
+      measurer.style.height = 'auto';
+      measurer.style.visibility = 'hidden';
+      document.body.appendChild(measurer);
+
+      const temp = document.createElement('div');
+      temp.innerHTML = htmlString;
+      const blocks = Array.from(temp.children);
+      if (blocks.length === 0 && temp.textContent.trim()) {
+        const p = document.createElement('p');
+        p.textContent = temp.textContent.trim();
+        blocks.push(p);
+      }
+
+      const pages = [];
+      let currentNodes = [];
+
+      const flushPage = () => {
+        if (currentNodes.length > 0) {
+          pages.push(currentNodes.map(n => n.outerHTML).join(''));
+          currentNodes = [];
+          measurer.innerHTML = '';
+        }
+      };
+
+      blocks.forEach((block) => {
+        const isHeading = /^H[1-4]$/.test(block.tagName);
+        const clone = block.cloneNode(true);
+        measurer.appendChild(clone);
+
+        if (currentNodes.length > 0 && measurer.scrollHeight > maxInnerHeightPx) {
+          measurer.removeChild(clone);
+          flushPage();
+          measurer.appendChild(clone);
+          currentNodes.push(clone);
+        } else if (isHeading && currentNodes.length > 0 && measurer.scrollHeight > maxInnerHeightPx - 58) {
+          measurer.removeChild(clone);
+          flushPage();
+          measurer.appendChild(clone);
+          currentNodes.push(clone);
+        } else {
+          currentNodes.push(clone);
+        }
+      });
+
+      flushPage();
+      document.body.removeChild(measurer);
+      return pages.length > 0 ? pages : ['<p>This document appears empty.</p>'];
+    }
+
+    function mountStPageFlip(containerEl, pagesHtml, totalSpreads, pageWidth, pageHeight, isMobile, extraDownloadUrl = '') {
+      const downloadBtnHtml = extraDownloadUrl
+        ? `<a href="${escapeHTML(extraDownloadUrl)}" download target="_blank" rel="noopener noreferrer" class="btn-flip">⬇ Download</a>`
+        : '';
+
+      containerEl.innerHTML = `
+        <div class="flipbook-stage">
+          <div id="flipbookElement" class="flipbook-container">
+            ${pagesHtml}
+          </div>
+          <div class="flipbook-controls">
+            <button type="button" class="btn-flip" id="prevPageBtn">← Previous</button>
+            <span class="flipbook-page-indicator" id="flipPageIndicator">Cover / ${totalSpreads}</span>
+            <button type="button" class="btn-flip" id="nextPageBtn">Next →</button>
+            ${downloadBtnHtml}
+          </div>
+        </div>
+      `;
+
+      const bookEl = document.getElementById('flipbookElement');
+      if (typeof St !== 'undefined' && St.PageFlip) {
+        activePageFlip = new St.PageFlip(bookEl, {
+          width: pageWidth,
+          height: pageHeight,
+          size: 'fixed',
+          minWidth: 260,
+          maxWidth: 460,
+          minHeight: 360,
+          maxHeight: 620,
+          maxShadowOpacity: 0.35,
+          showCover: true,
+          mobileScrollSupport: false,
+          usePortrait: isMobile
+        });
+
+        activePageFlip.loadFromHTML(document.querySelectorAll('#flipbookElement .book-page'));
+
+        const indicator = document.getElementById('flipPageIndicator');
+        activePageFlip.on('flip', (e) => {
+          const pageNum = e.data + 1;
+          indicator.textContent = pageNum === 1
+            ? `Cover / ${totalSpreads}`
+            : `Page ${pageNum} of ${totalSpreads}`;
+        });
+
+        document.getElementById('prevPageBtn').addEventListener('click', () => activePageFlip.flipPrev());
+        document.getElementById('nextPageBtn').addEventListener('click', () => activePageFlip.flipNext());
+      }
+    }
+
+    async function renderPdfFlipbook(item, containerEl) {
+      containerEl.innerHTML = `<div class="flipbook-loading">Rendering PDF pages into 3D flip book...</div>`;
+      try {
+        if (typeof pdfjsLib === 'undefined') {
+          throw new Error("PDF engine is still loading. Please try again.");
+        }
+        const arrayBuffer = await fetchDocumentArrayBuffer(item.url);
+        const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const numPages = pdfDoc.numPages;
+
+        const firstPage = await pdfDoc.getPage(1);
+        const rawViewport = firstPage.getViewport({ scale: 1 });
+        const aspect = rawViewport.height / rawViewport.width;
+
+        const isMobile = window.innerWidth < 680;
+        const pageWidth = isMobile ? Math.min(320, Math.floor(window.innerWidth * 0.82)) : 380;
+        const pageHeight = Math.max(380, Math.min(540, Math.round(pageWidth * aspect)));
+
+        const pageImages = [];
+        for (let p = 1; p <= numPages; p++) {
+          containerEl.innerHTML = `<div class="flipbook-loading">Preparing PDF page ${p} of ${numPages}...</div>`;
+          const page = await pdfDoc.getPage(p);
+          const scale = Math.min(2.2, (pageWidth * 2) / page.getViewport({ scale: 1 }).width);
+          const viewport = page.getViewport({ scale });
+
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          pageImages.push(canvas.toDataURL('image/jpeg', 0.9));
+        }
+
+        let pagesHtml = `
+          <div class="book-page hard-cover" data-density="hard">
+            <span class="book-cover-tag" style="margin-bottom:14px;">PDF Flip Book · ${numPages} Pages</span>
+            <h3>${escapeHTML(item.title)}</h3>
+            <span class="cover-author">Vinod</span>
+          </div>
+        `;
+
+        pageImages.forEach((imgSrc, idx) => {
+          pagesHtml += `
+            <div class="book-page pdf-sheet">
+              <img src="${imgSrc}" alt="Page ${idx + 1}" />
+              <div class="book-page-number">— ${idx + 1} —</div>
+            </div>
+          `;
+        });
+
+        pagesHtml += `
+          <div class="book-page hard-cover" data-density="hard">
+            <p style="font-style:italic; opacity:0.85;">End of Book</p>
+            <span class="cover-author" style="margin-top:10px;">Vinod — Unfiltered Thoughts</span>
+          </div>
+        `;
+
+        mountStPageFlip(containerEl, pagesHtml, numPages + 2, pageWidth, pageHeight, isMobile, item.url);
+      } catch (err) {
+        containerEl.innerHTML = `<div class="flipbook-loading">Unable to render PDF flip book: ${escapeHTML(err.message)}</div>`;
+      }
+    }
+
+    async function renderDocxFlipbook(item, containerEl) {
+      if (!item.url) {
+        containerEl.innerHTML = `<div class="flipbook-loading">No PDF or DOCX file attached to this book post yet.</div>`;
+        return;
+      }
+
+      if (detectBookFormat(item) === 'pdf') {
+        await renderPdfFlipbook(item, containerEl);
+        return;
+      }
+
+      containerEl.innerHTML = `<div class="flipbook-loading">Formatting Word document & preparing pages...</div>`;
+
+      try {
+        const arrayBuffer = await fetchDocumentArrayBuffer(item.url);
+
+        if (typeof mammoth === 'undefined') {
+          throw new Error("DOCX reader library is still loading. Please try again.");
+        }
+
+        const result = await mammoth.convertToHtml(
+          { arrayBuffer },
+          {
+            styleMap: [
+              "p[style-name='Title'] => h1:fresh",
+              "p[style-name='Subtitle'] => blockquote:fresh",
+              "p[style-name='Heading 1'] => h1:fresh",
+              "p[style-name='Heading 2'] => h2:fresh",
+              "p[style-name='Heading 3'] => h3:fresh",
+              "p[style-name='Quote'] => blockquote:fresh"
+            ]
+          }
+        );
+
+        const isMobile = window.innerWidth < 680;
+        const pageWidth = isMobile ? Math.min(320, Math.floor(window.innerWidth * 0.82)) : 380;
+        const pageHeight = isMobile ? 450 : 510;
+
+        const innerWidth = pageWidth - 48;
+        const innerHeight = pageHeight - 62;
+        const contentPages = paginateHtmlByMeasuredHeight(result.value, innerWidth, innerHeight);
+
+        let pagesHtml = `
+          <div class="book-page hard-cover" data-density="hard">
+            <span class="book-cover-tag" style="margin-bottom:14px;">Unfiltered Book · ${contentPages.length} Pages</span>
+            <h3>${escapeHTML(item.title)}</h3>
+            <span class="cover-author">Vinod</span>
+          </div>
+        `;
+
+        contentPages.forEach((pageContent, idx) => {
+          pagesHtml += `
+            <div class="book-page">
+              <div class="book-page-inner">${pageContent}</div>
+              <div class="book-page-number">— ${idx + 1} —</div>
+            </div>
+          `;
+        });
+
+        pagesHtml += `
+          <div class="book-page hard-cover" data-density="hard">
+            <p style="font-style:italic; opacity:0.85;">End of Book</p>
+            <span class="cover-author" style="margin-top:10px;">Vinod — Unfiltered Thoughts</span>
+          </div>
+        `;
+
+        mountStPageFlip(containerEl, pagesHtml, contentPages.length + 2, pageWidth, pageHeight, isMobile, item.url);
+      } catch (err) {
+        containerEl.innerHTML = `<div class="flipbook-loading">Unable to render DOCX book: ${escapeHTML(err.message)}</div>`;
+      }
+    }
+
+    function insertAtStoryCursor(snippet) {
+      const textarea = document.getElementById('postStory');
+      const start = textarea.selectionStart ?? textarea.value.length;
+      const end = textarea.selectionEnd ?? textarea.value.length;
+      const before = textarea.value.substring(0, start);
+      const after = textarea.value.substring(end);
+      textarea.value = before + snippet + after;
+      textarea.focus();
+      const newPos = start + snippet.length;
+      textarea.setSelectionRange(newPos, newPos);
+    }
+
+    function insertStoryLink() {
+      const label = prompt("Enter link / reference text (e.g., Read Chapter 1):");
+      if (!label) return;
+      const url = prompt("Paste full URL (https://...):");
+      if (!url) return;
+      insertAtStoryCursor(`[${label.trim()}](${url.trim()})`);
+    }
+
+    function insertInlineYouTube() {
+      const ytUrl = prompt("Paste YouTube Video URL to embed inside the story:");
+      if (!ytUrl) return;
+      const ytId = extractYouTubeId(ytUrl.trim());
+      insertAtStoryCursor(`\n[[YT:${ytId}]]\n`);
+    }
+
+    function triggerInlineUpload(kind) {
+      pendingInlineUploadKind = kind;
+      const input = document.getElementById('inlineStoryFileInput');
+      input.value = '';
+      if (kind === 'image') {
+        input.accept = 'image/*';
+      } else {
+        input.accept = '.pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+      }
+      input.click();
+    }
+
+    async function handleInlineStoryFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const resolvedUrl = await resolveUploadedMedia(file, '');
+        if (!resolvedUrl) return;
+        if (pendingInlineUploadKind === 'image') {
+          const caption = prompt("Optional caption for this image (leave blank for none):") || '';
+          insertAtStoryCursor(`\n[[IMG:${resolvedUrl}|${caption.trim()}]]\n`);
+        } else {
+          const title = prompt("Document title to show in story:", file.name) || file.name;
+          insertAtStoryCursor(`\n[[DOC:${resolvedUrl}|${title.trim()}]]\n`);
+        }
+      } catch (err) {
+        alert("Inline upload failed: " + err.message);
+      }
+    }
+
+    function renderReferencesSection(referencesText) {
+      const box = document.getElementById('modalReferencesBox');
+      const list = document.getElementById('modalReferencesList');
+      const lines = String(referencesText || '')
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        box.style.display = 'none';
+        list.innerHTML = '';
+        return;
+      }
+
+      list.innerHTML = lines.map((line) => {
+        if (line.includes('|')) {
+          const [rawLabel, ...rest] = line.split('|');
+          const url = rest.join('|').trim();
+          const label = rawLabel.trim() || url;
+          return `<li>🔗 <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a></li>`;
+        }
+        if (/^https?:\/\//i.test(line)) {
+          return `<li>🔗 <a href="${escapeHTML(line)}" target="_blank" rel="noopener noreferrer">${escapeHTML(line)}</a></li>`;
+        }
+        return `<li>• ${renderRichStoryHTML(line)}</li>`;
+      }).join('');
+
+      box.style.display = 'block';
+    }
+
+    async function toggleLike(event, id) {
+      if (event) event.stopPropagation();
+      const item = moments.find(m => m.id === Number(id));
+      if (!item) return;
+
+      const currentlyLiked = isMomentLiked(id);
+      const nextLiked = !currentlyLiked;
+      setMomentLiked(id, nextLiked);
+
+      item.likes = Math.max(0, (item.likes || 0) + (nextLiked ? 1 : -1));
+      renderTimeline();
+      if (activeStoryId === Number(id)) {
+        renderModalSocialState(id);
+      }
+
+      await syncInteractionToSupabase(id, nextLiked ? 'like' : 'unlike');
+    }
+
+    function toggleLikeFromModal() {
+      if (activeStoryId !== null) {
+        toggleLike(null, activeStoryId);
+      }
+    }
+
+    function renderModalSocialState(id) {
+      const item = moments.find(m => m.id === Number(id));
+      if (!item) return;
+
+      const liked = isMomentLiked(id);
+      const likeBtn = document.getElementById('modalLikeBtn');
+      if (likeBtn) {
+        likeBtn.className = `btn-social ${liked ? 'liked' : ''}`;
+        likeBtn.textContent = `${liked ? '♥' : '♡'} Like (${item.likes || 0})`;
+      }
+
+      const comments = item.comments || [];
+      const totalCount = getTotalCommentCount(item);
+      document.getElementById('commentsHeading').textContent = `Reflections & Comments (${totalCount})`;
+
+      const listEl = document.getElementById('modalCommentList');
+      if (comments.length === 0) {
+        listEl.innerHTML = `<p style="font-size:0.9rem; opacity:0.75;">No comments yet. Share the first reflection above.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = comments.map((c) => {
+        const authorBadge = c.isAuthor ? `<span class="author-tag">Author</span>` : '';
+        const repliesHtml = (c.replies || []).map((r) => {
+          const rBadge = r.isAuthor ? `<span class="author-tag">Author</span>` : '';
+          return `
+            <div class="reply-item">
+              <div class="comment-meta">
+                <div class="comment-author-wrap">
+                  <span class="comment-author">${escapeHTML(r.name)}</span>
+                  ${rBadge}
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="comment-date">${escapeHTML(r.date || '')}</span>
+                  <button type="button" class="btn-delete-comment" onclick="deleteReply(${item.id}, ${c.id}, ${r.id})">Delete</button>
+                </div>
+              </div>
+              <div class="comment-body">${escapeHTML(r.text)}</div>
+            </div>
+          `;
+        }).join('');
+
+        const isReplyingHere = activeReplyCommentId === c.id;
+        const replyFormHtml = isReplyingHere ? `
+          <form class="reply-box" onsubmit="handleAddReply(event, ${item.id}, ${c.id})">
+            <div class="comment-form-row">
+              <input
+                type="text"
+                id="replyName-${c.id}"
+                class="comment-input"
+                required
+                value="${isAuthorMode() ? 'Author' : ''}"
+                placeholder="${isAuthorMode() ? 'Author (or your name)' : 'Your Name (Required)...'}"
+              />
+            </div>
+            <textarea
+              id="replyText-${c.id}"
+              class="comment-textarea"
+              required
+              placeholder="Write a reply..."
+              style="min-height:60px;"
+            ></textarea>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" class="btn-social" onclick="cancelReplyBox()">Cancel</button>
+              <button type="submit" class="btn-comment-submit">Post Reply</button>
+            </div>
+          </form>
+        ` : '';
+
+        return `
+          <div class="comment-card">
+            <div class="comment-meta">
+              <div class="comment-author-wrap">
+                <span class="comment-author">${escapeHTML(c.name)}</span>
+                ${authorBadge}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="comment-date">${escapeHTML(c.date || '')}</span>
+                <button type="button" class="btn-delete-comment" onclick="deleteComment(${item.id}, ${c.id})">Delete</button>
+              </div>
+            </div>
+            <div class="comment-body">${escapeHTML(c.text)}</div>
+            <div class="comment-actions">
+              <button type="button" class="btn-reply-link" onclick="openReplyBox(${c.id})">↩ Reply</button>
+            </div>
+            ${replyFormHtml}
+            ${repliesHtml ? `<div class="replies-list">${repliesHtml}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openReplyBox(commentId) {
+      activeReplyCommentId = commentId;
+      if (activeStoryId !== null) renderModalSocialState(activeStoryId);
+    }
+
+    function cancelReplyBox() {
+      activeReplyCommentId = null;
+      if (activeStoryId !== null) renderModalSocialState(activeStoryId);
+    }
+
+    async function handleAddComment(e) {
+      e.preventDefault();
+      if (activeStoryId === null) return;
+      const item = moments.find(m => m.id === Number(activeStoryId));
+      if (!item) return;
+
+      const nameInput = document.getElementById('commentAuthorName');
+      const textInput = document.getElementById('commentBodyText');
+      const btn = document.getElementById('postCommentBtn');
+
+      const name = nameInput.value.trim();
+      const text = textInput.value.trim();
+      if (!name || !text) return;
+
+      const authorFlag = isAuthorMode();
+      const newComment = {
+        id: Date.now(),
+        name,
+        text,
+        isAuthor: authorFlag,
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        replies: []
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Posting...";
+
+      item.comments.push(newComment);
+      renderTimeline();
+      renderModalSocialState(item.id);
+      textInput.value = '';
+      if (!authorFlag) nameInput.value = '';
+
+      await syncInteractionToSupabase(item.id, 'comment', newComment);
+
+      btn.disabled = false;
+      btn.textContent = "Post Comment";
+    }
+
+    async function handleAddReply(e, momentId, commentId) {
+      e.preventDefault();
+      const item = moments.find(m => m.id === Number(momentId));
+      if (!item) return;
+      const comment = item.comments.find(c => c.id === Number(commentId));
+      if (!comment) return;
+
+      const nameEl = document.getElementById(`replyName-${commentId}`);
+      const textEl = document.getElementById(`replyText-${commentId}`);
+      const name = nameEl.value.trim();
+      const text = textEl.value.trim();
+      if (!name || !text) return;
+
+      const authorFlag = isAuthorMode();
+      const newReply = {
+        id: Date.now(),
+        name,
+        text,
+        isAuthor: authorFlag,
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+      };
+
+      comment.replies.push(newReply);
+      activeReplyCommentId = null;
+      renderTimeline();
+      renderModalSocialState(item.id);
+
+      await syncInteractionToSupabase(item.id, 'reply', {
+        commentId: Number(commentId),
+        reply: newReply
+      });
+    }
+
+    async function deleteComment(momentId, commentId) {
+      if (!isAuthorMode()) return;
+      if (!confirm("Delete this comment?")) return;
+      const item = moments.find(m => m.id === Number(momentId));
+      if (!item) return;
+      item.comments = item.comments.filter(c => c.id !== Number(commentId));
+      renderTimeline();
+      renderModalSocialState(item.id);
+      await saveToSupabase();
+    }
+
+    async function deleteReply(momentId, commentId, replyId) {
+      if (!isAuthorMode()) return;
+      if (!confirm("Delete this reply?")) return;
+      const item = moments.find(m => m.id === Number(momentId));
+      if (!item) return;
+      const comment = item.comments.find(c => c.id === Number(commentId));
+      if (!comment) return;
+      comment.replies = comment.replies.filter(r => r.id !== Number(replyId));
+      renderTimeline();
+      renderModalSocialState(item.id);
+      await saveToSupabase();
+    }
+
+    function renderStickers() {
+      const layer = document.getElementById('stickersLayer');
+      layer.innerHTML = '';
+
+      stickers.forEach((st) => {
+        const el = document.createElement('div');
+        el.className = 'placed-sticker';
+        el.style.left = st.xPercent + '%';
+        el.style.top = st.yPx + 'px';
+        el.style.width = st.width + 'px';
+
+        const mediaTag = st.type === 'video'
+          ? `<video src="${st.url}" autoplay loop muted playsinline></video>`
+          : `<img src="${st.url}" alt="" />`;
+
+        el.innerHTML = `
+          <div class="sticker-tools" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()">
+            <button type="button" title="Smaller" onclick="resizeSticker(event, ${st.id}, -20)">−</button>
+            <button type="button" title="Larger" onclick="resizeSticker(event, ${st.id}, 20)">+</button>
+            <button type="button" title="Remove" onclick="deleteSticker(event, ${st.id})">×</button>
+          </div>
+          ${mediaTag}
+        `;
+
+        makeDraggable(el, st);
+        layer.appendChild(el);
+      });
+    }
+
+    function makeDraggable(el, st) {
+      let dragging = false;
+
+      const onPointerDown = (e) => {
+        if (!document.body.classList.contains('author-mode')) return;
+        if (e.target.closest('.sticker-tools')) return;
+        dragging = true;
+        e.preventDefault();
+      };
+
+      const onPointerMove = (e) => {
+        if (!dragging) return;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const pageWidth = document.documentElement.clientWidth;
+        const scrollY = window.scrollY;
+
+        st.xPercent = Math.max(2, Math.min(98, +((clientX / pageWidth) * 100).toFixed(2)));
+        st.yPx = Math.max(45, Math.round(clientY + scrollY));
+
+        el.style.left = st.xPercent + '%';
+        el.style.top = st.yPx + 'px';
+      };
+
+      const onPointerUp = async () => {
+        if (!dragging) return;
+        dragging = false;
+        updateTimestamp();
+        await saveToSupabase();
+      };
+
+      el.addEventListener('mousedown', onPointerDown);
+      el.addEventListener('touchstart', onPointerDown, { passive: false });
+      document.addEventListener('mousemove', onPointerMove);
+      document.addEventListener('touchmove', onPointerMove, { passive: false });
+      document.addEventListener('mouseup', onPointerUp);
+      document.addEventListener('touchend', onPointerUp);
+    }
+
+    async function resizeSticker(e, id, delta) {
+      e.stopPropagation();
+      const st = stickers.find(s => s.id === Number(id));
+      if (!st) return;
+      st.width = Math.max(40, Math.min(500, st.width + delta));
+      updateTimestamp();
+      renderStickers();
+      await saveToSupabase();
+    }
+
+    async function deleteSticker(e, id) {
+      e.stopPropagation();
+      stickers = stickers.filter(s => s.id !== Number(id));
+      updateTimestamp();
+      renderStickers();
+      await saveToSupabase();
+    }
+
+    async function deleteMoment(event, id) {
+      event.stopPropagation();
+      if (!confirm("Remove this post from your timeline?")) return;
+      moments = moments.filter(m => m.id !== id);
+      updateTimestamp();
+      renderTimeline();
+      await saveToSupabase();
+    }
+
+    function attachDwellBehavior(mediaBox, item) {
+      let dwellTimer = null;
+
+      const startDwell = () => {
+        if (item.type === 'motion') {
+          const vid = mediaBox.querySelector('video');
+          if (vid) vid.play().catch(() => {});
+          return;
+        }
+        if (item.type !== 'youtube' && item.type !== 'audio') return;
+
+        mediaBox.classList.add('dwelling');
+        dwellTimer = setTimeout(() => {
+          if (item.type === 'youtube') {
+            mediaBox.innerHTML = `
+              <iframe 
+                src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0" 
+                allow="autoplay; encrypted-media" 
+                allowfullscreen>
+              </iframe>
+            `;
+          } else if (item.type === 'audio') {
+            const screen = mediaBox.querySelector('.audio-screen');
+            const hint = mediaBox.querySelector('.dwell-hint');
+            if (screen) screen.classList.add('awake');
+            if (hint) hint.style.opacity = '0';
+          }
+        }, DWELL_TIME_MS);
+      };
+
+      const cancelDwell = () => {
+        clearTimeout(dwellTimer);
+        mediaBox.classList.remove('dwelling');
+        if (item.type === 'motion') {
+          const vid = mediaBox.querySelector('video');
+          if (vid) vid.pause();
+        }
+        if (item.type === 'youtube' && mediaBox.querySelector('iframe')) {
+          const thumb = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+          mediaBox.innerHTML = `
+            <img src="${thumb}" alt="${escapeHTML(item.title)}" class="yt-thumb" />
+            <span class="dwell-hint">Hold still to preview</span>
+            <div class="dwell-progress"></div>
+          `;
+        }
+      };
+
+      mediaBox.addEventListener('mouseenter', startDwell);
+      mediaBox.addEventListener('mouseleave', cancelDwell);
+      mediaBox.addEventListener('touchstart', startDwell, { passive: true });
+      mediaBox.addEventListener('touchmove', cancelDwell, { passive: true });
+    }
+
+    function toggleAudioPlay(event, id) {
+      event.stopPropagation();
+      const item = moments.find(m => m.id === id);
+      const screen = document.getElementById(`audio-screen-${id}`);
+      const btn = screen.querySelector('.audio-play-pill');
+
+      if (screen.classList.contains('playing')) {
+        screen.classList.remove('playing');
+        btn.textContent = '▶ Listen';
+        if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+        if (synthCtx) { synthCtx.close(); synthCtx = null; }
+        return;
+      }
+
+      document.querySelectorAll('.audio-screen.playing').forEach(el => {
+        el.classList.remove('playing');
+        el.querySelector('.audio-play-pill').textContent = '▶ Listen';
+      });
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      if (synthCtx) { synthCtx.close(); synthCtx = null; }
+
+      screen.classList.add('playing');
+      btn.textContent = '❚❚ Pause';
+
+      if (item && item.audioUrl) {
+        activeAudio = new Audio(item.audioUrl);
+        activeAudio.play();
+        activeAudio.onended = () => {
+          screen.classList.remove('playing');
+          btn.textContent = '▶ Listen';
+        };
+      } else {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        synthCtx = new AudioContext();
+        [220, 277.18, 329.63].forEach(freq => {
+          const osc = synthCtx.createOscillator();
+          const gain = synthCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.value = 0.025;
+          osc.connect(gain);
+          gain.connect(synthCtx.destination);
+          osc.start();
+        });
+      }
+    }
+
+    function openStoryModal(id, focusComments = false) {
+      const item = moments.find(m => m.id === Number(id));
+      if (!item) return;
+
+      activeStoryId = Number(id);
+      activeReplyCommentId = null;
+      if (activePageFlip) {
+        try { activePageFlip.destroy(); } catch {}
+        activePageFlip = null;
+      }
+
+      const mediaArea = document.getElementById('modalMediaArea');
+      if (item.type === 'image') {
+        mediaArea.innerHTML = `<div class="full-story-media"><img src="${item.url}" alt="${escapeHTML(item.title)}" /></div>`;
+      } else if (item.type === 'motion') {
+        mediaArea.innerHTML = `<div class="full-story-media"><video src="${item.url}" controls autoplay loop playsinline></video></div>`;
+      } else if (item.type === 'youtube') {
+        mediaArea.innerHTML = `<div class="full-story-media"><iframe src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+      } else if (item.type === 'audio') {
+        mediaArea.innerHTML = item.audioUrl
+          ? `<div style="padding:28px 28px 0; max-width:780px; margin:0 auto;"><audio src="${item.audioUrl}" controls style="width:100%;"></audio></div>`
+          : '';
+      } else if (item.type === 'book') {
+        mediaArea.innerHTML = '';
+        renderDocxFlipbook(item, mediaArea);
+      }
+
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalStoryText').innerHTML = renderRichStoryHTML(item.story);
+      renderReferencesSection(item.references);
+      document.getElementById('modalCommentsSection').style.display = 'block';
+
+      const nameInput = document.getElementById('commentAuthorName');
+      if (isAuthorMode()) {
+        nameInput.value = 'Author';
+      } else {
+        nameInput.value = '';
+      }
+      document.getElementById('commentBodyText').value = '';
+
+      renderModalSocialState(id);
+      document.getElementById('storyModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      if (focusComments) {
+        setTimeout(() => {
+          const sec = document.getElementById('modalCommentsSection');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+          nameInput.focus();
+        }, 120);
+      }
+    }
+
+    function closeStoryModal() {
+      activeStoryId = null;
+      activeReplyCommentId = null;
+      if (activePageFlip) {
+        try { activePageFlip.destroy(); } catch {}
+        activePageFlip = null;
+      }
+      document.getElementById('storyModal').classList.remove('open');
+      document.getElementById('modalMediaArea').innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    function openAddModal() {
+      document.getElementById('momentForm').reset();
+      document.getElementById('editingMomentId').value = '';
+      document.getElementById('momentModalHeading').textContent = 'Add a New Moment';
+      document.getElementById('momentSubmitBtn').textContent = 'Place on Timeline';
+      document.getElementById('editMediaHint').style.display = 'none';
+      toggleMediaInputs();
+      document.getElementById('addModal').classList.add('open');
+    }
+
+    function openEditModal(event, id) {
+      event.stopPropagation();
+      const item = moments.find(m => m.id === id);
+      if (!item) return;
+
+      document.getElementById('momentForm').reset();
+      document.getElementById('editingMomentId').value = item.id;
+      document.getElementById('momentModalHeading').textContent = 'Edit Moment';
+      document.getElementById('momentSubmitBtn').textContent = 'Place on Timeline';
+      document.getElementById('editMediaHint').style.display = 'block';
+
+      document.getElementById('mediaType').value = item.type;
+      toggleMediaInputs();
+
+      if (item.type === 'youtube') {
+        document.getElementById('mediaUrl').value = item.youtubeId ? `https://youtu.be/${item.youtubeId}` : '';
+      } else if (item.type === 'audio') {
+        document.getElementById('mediaUrl').value = (item.audioUrl && !item.audioUrl.startsWith('data:')) ? item.audioUrl : '';
+      } else {
+        document.getElementById('mediaUrl').value = (item.url && !item.url.startsWith('data:')) ? item.url : '';
+      }
+
+      document.getElementById('postTitle').value = item.title;
+      document.getElementById('postStory').value = item.story;
+      document.getElementById('postReferences').value = item.references || '';
+      document.getElementById('addModal').classList.add('open');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.remove('open');
+    }
+
+    function openStickerModal() {
+      document.getElementById('stickerModal').classList.add('open');
+    }
+
+    function closeStickerModal() {
+      document.getElementById('stickerModal').classList.remove('open');
+    }
+
+    function toggleMediaInputs() {
+      const type = document.getElementById('mediaType').value;
+      const label = document.getElementById('urlLabel');
+      const urlInput = document.getElementById('mediaUrl');
+      const fileInput = document.getElementById('mediaFile');
+      if (type === 'youtube') {
+        label.textContent = 'YouTube Video Link';
+        urlInput.placeholder = 'Paste YouTube URL...';
+        fileInput.style.display = 'none';
+      } else if (type === 'audio') {
+        label.textContent = 'Upload Audio (MP3/WAV) or Paste Link';
+        urlInput.placeholder = 'Paste audio URL...';
+        fileInput.accept = 'audio/*';
+        fileInput.style.display = 'block';
+      } else if (type === 'book') {
+        label.textContent = 'Upload PDF (.pdf) or Word (.docx) or Paste Link';
+        urlInput.placeholder = 'Paste hosted .pdf or .docx link or choose a file below...';
+        fileInput.accept = '.pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+        fileInput.style.display = 'block';
+      } else {
+        label.textContent = 'Upload File or Paste Link';
+        urlInput.placeholder = 'Paste image or video URL...';
+        fileInput.accept = 'image/*,video/*';
+        fileInput.style.display = 'block';
+      }
+    }
+
+    function fileToDataURL(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function resolveUploadedMedia(fileInput, urlInput) {
+      if (!fileInput) return urlInput;
+      if (isSupabaseConnected) {
+        return await uploadFileToSupabase(fileInput);
+      }
+      return await fileToDataURL(fileInput);
+    }
+
+    async function handleSaveMoment(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('momentSubmitBtn');
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Placing...";
+
+      try {
+        const editingId = document.getElementById('editingMomentId').value;
+        const type = document.getElementById('mediaType').value;
+        const urlInput = document.getElementById('mediaUrl').value.trim();
+        const fileInput = document.getElementById('mediaFile').files[0];
+        const title = document.getElementById('postTitle').value.trim();
+        const story = document.getElementById('postStory').value.trim();
+        const references = document.getElementById('postReferences').value.trim();
+
+        let resolvedUrl = await resolveUploadedMedia(fileInput, urlInput);
+        const uploadedFileName = fileInput ? fileInput.name : '';
+
+        if (editingId) {
+          const existing = moments.find(m => m.id === Number(editingId));
+          if (existing) {
+            if (!resolvedUrl && existing.type === type) {
+              resolvedUrl = type === 'audio' ? existing.audioUrl : (type === 'youtube' ? existing.youtubeId : existing.url);
+            }
+            existing.type = type;
+            existing.title = title;
+            existing.story = story;
+            existing.references = references;
+            existing.url = resolvedUrl;
+            if (uploadedFileName) existing.fileName = uploadedFileName;
+            existing.youtubeId = type === 'youtube' ? extractYouTubeId(resolvedUrl) : '';
+            existing.audioUrl = type === 'audio' ? resolvedUrl : '';
+          }
+        } else {
+          const newMoment = {
+            id: Date.now(),
+            type,
+            title,
+            story,
+            references,
+            url: resolvedUrl,
+            fileName: uploadedFileName,
+            youtubeId: type === 'youtube' ? extractYouTubeId(resolvedUrl) : '',
+            audioUrl: type === 'audio' ? resolvedUrl : '',
+            likes: 0,
+            comments: []
+          };
+          moments.unshift(newMoment);
+        }
+
+        updateTimestamp();
+        renderTimeline();
+        await saveToSupabase();
+        document.getElementById('momentForm').reset();
+        closeAddModal();
+      } catch (err) {
+        alert("Upload/save failed: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
+
+    async function handleAddSticker(e) {
+      e.preventDefault();
+      try {
+        const type = document.getElementById('stickerType').value;
+        const urlInput = document.getElementById('stickerUrl').value.trim();
+        const fileInput = document.getElementById('stickerFile').files[0];
+        const width = parseInt(document.getElementById('stickerWidth').value, 10) || 110;
+
+        const resolvedUrl = await resolveUploadedMedia(fileInput, urlInput);
+        if (!resolvedUrl) return;
+
+        stickers.push({
+          id: Date.now(),
+          type,
+          url: resolvedUrl,
+          width,
+          xPercent: 18,
+          yPx: Math.round(window.scrollY + 240)
+        });
+
+        updateTimestamp();
+        renderStickers();
+        await saveToSupabase();
+        document.getElementById('stickerForm').reset();
+        closeStickerModal();
+      } catch (err) {
+        alert("Sticker upload failed: " + err.message);
+      }
+    }
+
+    function exportUpdatedHTML() {
+      heroTitle = heroTitleEl.textContent.trim();
+      heroSubtitle = heroSubtitleEl.textContent.trim();
+
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.remove('author-mode');
+      clone.querySelector('#heroTitle').removeAttribute('contenteditable');
+      clone.querySelector('#heroSubtitle').removeAttribute('contenteditable');
+      clone.querySelector('#timelineContainer').innerHTML = '';
+      clone.querySelector('#stickersLayer').innerHTML = '';
+      clone.querySelector('#moments-data').textContent = JSON.stringify(
+        { lastUpdated, heroTitle, heroSubtitle, moments, stickers, storyFolders },
+        null,
+        2
+      );
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    }
+
+    applyStateToUI();
+    loadFromSupabase();
+  </script>
+</body>
+</html>
